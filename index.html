@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utkarsh Avasthi | Solutions Architect</title>
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #161616;
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --accent: #00f2fe; 
+            --accent-glow: rgba(0, 242, 254, 0.2);
+            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 0; height: 100%;
+            background: var(--accent);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .btn:hover::before { width: 100%; }
+        .btn:hover { color: var(--bg-dark); box-shadow: 0 0 20px var(--accent-glow); }
+
+        header {
+            width: 100%;
+            padding: 20px 0;
+            position: fixed;
+            top: 0;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--accent); letter-spacing: -1px; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a:hover { color: var(--accent); }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 100%; height: 100%;
+            background-image: linear-gradient(#1a1a1a 1px, transparent 1px), linear-gradient(90deg, #1a1a1a 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.2;
+            z-index: -1;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff 20%, #888 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content h1 span { color: var(--accent); -webkit-text-fill-color: var(--accent); }
+        .hero-content p { font-size: 1.25rem; color: var(--text-muted); max-width: 700px; margin: 0 auto 40px; }
+
+        .services { padding: 100px 0; background: #0c0c0c; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 60px; position: relative; display: inline-block; left: 50%; transform: translateX(-50%); }
+        .section-title::after { content: ''; display: block; width: 60px; height: 4px; background: var(--accent); margin: 10px auto 0; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid #1f1f1f;
+            transition: var(--transition);
+        }
+
+        .service-card:hover { border-color: var(--accent); transform: translateY(-5px); }
+        .icon { font-size: 2.5rem; color: var(--accent); margin-bottom: 20px; display: inline-block; }
+
+        .tech-stack { padding: 100px 0; text-align: center; }
+        .tech-logos { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-top: 40px; }
+        .tech-item { padding: 10px 20px; background: var(--bg-card); border-radius: 5px; border: 1px solid #1f1f1f; color: var(--text-muted); font-size: 0.9rem; }
+
+        .projects { padding: 100px 0; background: #0c0c0c; }
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .project-card { background: var(--bg-card); border-radius: 12px; border: 1px solid #1f1f1f; padding: 30px; transition: var(--transition); }
+        .project-card:hover { border-color: var(--accent); }
+        .tag { font-size: 0.7rem; padding: 4px 10px; background: rgba(0, 242, 254, 0.1); border-radius: 4px; color: var(--accent); margin-right: 5px; border: 1px solid rgba(0, 242, 254, 0.2); }
+
+        .contact { padding: 100px 0; text-align: center; }
+        .contact-content h2 { font-size: 2.5rem; margin-bottom: 20px; }
+
+        footer { padding: 40px 0; border-top: 1px solid #1a1a1a; text-align: center; color: #444; font-size: 0.85rem; }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.8rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">UTKARSH.AVASTHI</div>
+                <ul class="nav-links">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#services">Expertise</a></li>
+                    <li><a href="#projects">Work</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <a href="#contact" class="btn">Hire Me</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero" class="hero">
+        <div class="container hero-content">
+            <h1>Building <span>Scalable Systems</span><br>at High Velocity.</h1>
+            <p>I am Utkarsh Avasthi. I deliver high-quality, custom software solutions using a modern, automated development pipeline.</p>
+            <a href="#projects" class="btn">View Projects</a>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Technical Expertise</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="icon">&#128187;</div>
+                    <h3>Full-Stack Engineering</h3>
+                    <p>Building end-to-end web applications with focus on performance, security, and scalable architecture.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">&#9881;</div>
+                    <h3>Workflow Automation</h3>
+                    <p>Streamlining business processes with custom scripts and automated engines to maximize efficiency.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">&#128209;</div>
+                    <h3>System Integration</h3>
+                    <p>Connecting complex digital ecosystems through secure APIs and custom-built backend solutions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tech-stack">
+        <div class="container">
+            <h2 class="section-title">The Tech Stack</h2>
+            <div class="tech-logos">
+                <div class="tech-item">Python</div>
+                <div class="tech-item">JavaScript (ES6+)</div>
+                <div class="tech-item">React / Next.js</div>
+                <div class="tech-item">Node.js</div>
+                <div class="tech-item">SQL / NoSQL</div>
+                <div class="tech-item">Docker</div>
+                <div class="tech-item">Automated QA</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">Recent Case Studies</h2>
+            <div class="project-grid">
+                <div class="project-card">
+                    <h3>Enterprise Analytics Dashboard</h3>
+                    <p>Real-time data visualization platform for large-scale business metrics and inventory tracking.</p>
+                    <div style="margin-top:20px;">
+                        <span class="tag">React</span><span class="tag">Python</span><span class="tag">AWS</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <h3>B2B Lead Generation Engine</h3>
+                    <p>Automated system for scraping, verifying, and categorizing business leads with high precision.</p>
+                    <div style="margin-top:20px;">
+                        <span class="tag">Python</span><span class="tag">Automation</span><span class="tag">API</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container contact-content">
+            <h2>Ready to Start Your Project?</h2>
+            <p>Let's collaborate to build something exceptional. I’m currently available for freelance projects.</p>
+            <a href="mailto:utkarshavasthi001@gmail.com" class="btn">utkarshavasthi001@gmail.com</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Utkarsh Avasthi. All rights reserved. Specialized Engineering Solutions.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
